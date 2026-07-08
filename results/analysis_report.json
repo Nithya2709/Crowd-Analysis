@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "generated_at": "2026-04-23T08:26:17.057700",
+    "video_fps": 23.976,
+    "total_frames": 186,
+    "duration_seconds": 7.757757757757758
+  },
+  "crowd_statistics": {
+    "mean_count": 6.435483870967742,
+    "median_count": 6.0,
+    "std_dev": 2.32300996629444,
+    "min_count": 0,
+    "max_count": 12,
+    "range": 12,
+    "q25": 5.0,
+    "q75": 8.0,
+    "iqr": 3.0
+  },
+  "violation_statistics": {
+    "total_violations": 0,
+    "mean_violations": 0.0,
+    "max_violations": 0,
+    "violation_frames": 0,
+    "violation_percentage": 0.0
+  },
+  "anomaly_statistics": {
+    "total_anomalies": 59,
+    "anomaly_percentage": 31.72043010752688,
+    "anomaly_frames": 59,
+    "consecutive_anomalies": 10
+  },
+  "tracking_statistics": {
+    "total_tracks": 41,
+    "unique_ids": 41,
+    "mean_track_length": 18.121951219512194,
+    "max_track_length": 94,
+    "min_track_length": 3
+  }
+}

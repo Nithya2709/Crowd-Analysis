@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crowd Analysis Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <nav id="sidebar" class="bg-dark text-light">
+      <div class="sidebar-header p-3 border-bottom border-secondary">
+        <h4 class="mb-0">
+          <i class="fas fa-video me-2"></i>Crowd Analysis
+        </h4>
+        <small class="text-muted">YOLOv4‑Tiny • Deep SORT</small>
+      </div>
+      <ul class="nav flex-column mt-3">
+        <li class="nav-item">
+          <a class="nav-link active" href="#" data-section="section-dashboard">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-section="section-upload">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Upload Video</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-section="section-live">
+            <i class="fas fa-pulse"></i>
+            <span>Live Analytics</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-section="section-results">
+            <i class="fas fa-film"></i>
+            <span>Results</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-section="section-downloads">
+            <i class="fas fa-download"></i>
+            <span>Download Reports</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="page-content" class="flex-grow-1">
+      <!-- Top bar -->
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container-fluid">
+          <span class="navbar-brand fw-semibold">
+            <i class="fas fa-camera me-2"></i>Real-Time Crowd Analysis Dashboard
+          </span>
+          <div class="ms-auto d-flex align-items-center gap-3">
+            <span id="status-indicator" class="badge bg-secondary">
+              <i class="fas fa-hourglass-start me-1"></i>Idle
+            </span>
+          </div>
+        </div>
+      </nav>
+
+      <main class="container-fluid py-4">
+        <!-- Dashboard section -->
+        <section id="section-dashboard">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="card metric-card">
+                <div class="card-body">
+                  <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div>
+                      <h6 class="text-muted text-uppercase mb-2">
+                        <i class="fas fa-people-group text-primary me-2"></i>Total People
+                      </h6>
+                    </div>
+                  </div>
+                  <h3 id="metric-total-people" class="mb-0">0</h3>
+                  <small class="text-muted mt-2 d-block">Peak detection</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card metric-card">
+                <div class="card-body">
+                  <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div>
+                      <h6 class="text-muted text-uppercase mb-2">
+                        <i class="fas fa-users text-success me-2"></i>Current Density
+                      </h6>
+                    </div>
+                  </div>
+                  <h3 id="metric-current-density" class="mb-0">0</h3>
+                  <small class="text-muted mt-2 d-block">Persons per frame</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card metric-card">
+                <div class="card-body">
+                  <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div>
+                      <h6 class="text-muted text-uppercase mb-2">
+                        <i class="fas fa-crosshairs text-warning me-2"></i>Active Tracks
+                      </h6>
+                    </div>
+                  </div>
+                  <h3 id="metric-active-tracks" class="mb-0">0</h3>
+                  <small class="text-muted mt-2 d-block">Unique IDs</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card metric-card">
+                <div class="card-body">
+                  <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div>
+                      <h6 class="text-muted text-uppercase mb-2">
+                        <i class="fas fa-tachometer-alt text-danger me-2"></i>FPS
+                      </h6>
+                    </div>
+                  </div>
+                  <h3 id="metric-fps" class="mb-0">–</h3>
+                  <small class="text-muted mt-2 d-block">Processing speed</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-2">
+            <div class="col-lg-8">
+              <div class="card h-100">
+                <div class="card-header">
+                  <i class="fas fa-chart-area me-2"></i>Crowd Count Over Time
+                </div>
+                <div class="card-body">
+                  <canvas id="chart-crowd-count"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card h-100">
+                <div class="card-header">
+                  <i class="fas fa-info-circle me-2"></i>Key Metrics
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <small class="text-muted d-block">Max Crowd Detected</small>
+                    <h5 class="mb-0" id="quick-max-crowd">0</h5>
+                  </div>
+                  <div class="mb-3">
+                    <small class="text-muted d-block">Social Distance Violations</small>
+                    <h5 class="mb-0" id="quick-violations">0</h5>
+                  </div>
+                  <div>
+                    <small class="text-muted d-block">Abnormal Activity Frames</small>
+                    <h5 class="mb-0" id="quick-abnormal">0</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upload section -->
+        <section id="section-upload" class="d-none">
+          <div class="row justify-content-center">
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                  <div class="text-center mb-4">
+                    <div style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Upload Video for Analysis</h5>
+                    <p class="text-muted">
+                      Select a video file and run the YOLOv4‑Tiny + Deep SORT crowd detection pipeline
+                    </p>
+                  </div>
+                  <form id="upload-form">
+                    <div class="mb-3">
+                      <label for="video-file" class="form-label">
+                        <i class="fas fa-video me-2"></i>Select Video File
+                      </label>
+                      <input
+                        type="file"
+                        class="form-control form-control-lg"
+                        id="video-file"
+                        name="video"
+                        accept="video/*"
+                        required
+                      />
+                      <small class="text-muted d-block mt-2">
+                        Supported: MP4, AVI, MOV, MKV (Max 1GB)
+                      </small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                      <i class="fas fa-play me-2"></i>Upload & Start Processing
+                    </button>
+                  </form>
+                  <div id="upload-message" class="mt-4 small text-muted text-center"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live analytics section -->
+        <section id="section-live" class="d-none">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <div class="card h-100">
+                <div class="card-header">
+                  <i class="fas fa-chart-line me-2"></i>Live Crowd Count
+                </div>
+                <div class="card-body">
+                  <canvas id="chart-crowd-count-live"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card h-100">
+                <div class="card-header">
+                  <i class="fas fa-tachometer-alt me-2"></i>Frame Processing Speed
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                  <div class="text-center">
+                    <h1 id="live-fps" class="display-3 mb-2">–</h1>
+                    <p class="text-muted mb-0 fw-semibold">Frames per second</p>
+                    <small class="text-muted d-block mt-2">Real-time performance</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results section -->
+        <section id="section-results" class="d-none">
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <div class="card">
+                <div class="card-header">
+                  <i class="fas fa-film me-2"></i>Processed Video with Detections
+                </div>
+                <div class="card-body">
+                  <div class="ratio ratio-16x9 bg-dark rounded">
+                    <video id="processed-video" controls class="w-100 h-100">
+                      <source id="processed-video-source" src="" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+                  <div class="mt-3">
+                    <a id="processed-video-download" href="#" class="btn btn-sm btn-outline-primary d-none" download>
+                      <i class="fas fa-download me-2"></i>Download Video
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card mb-3">
+                <div class="card-header">
+                  <i class="fas fa-bar-chart me-2"></i>Analysis Summary
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+                    <span class="text-muted">
+                      <i class="fas fa-film text-primary me-2"></i>Frames Analysed
+                    </span>
+                    <strong id="summary-total-frames">0</strong>
+                  </div>
+                  <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+                    <span class="text-muted">
+                      <i class="fas fa-users text-success me-2"></i>Max Crowd
+                    </span>
+                    <strong id="summary-max-crowd">0</strong>
+                  </div>
+                  <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+                    <span class="text-muted">
+                      <i class="fas fa-exclamation-circle text-warning me-2"></i>Violations
+                    </span>
+                    <strong id="summary-total-violations">0</strong>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="text-muted">
+                      <i class="fas fa-alert-circle text-danger me-2"></i>Abnormal Frames
+                    </span>
+                    <strong id="summary-abnormal-frames">0</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Downloads section -->
+        <section id="section-downloads" class="d-none">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="card">
+                <div class="card-header">
+                  <i class="fas fa-file-csv me-2"></i>Download Analytics Reports
+                </div>
+                <div class="card-body">
+                  <p class="text-muted mb-4">
+                    Download detailed CSV files with crowd and movement analytics from your analysis.
+                  </p>
+                  <div class="list-group">
+                    <a id="link-crowd-csv" href="#" class="list-group-item list-group-item-action disabled rounded mb-2 p-3">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                          <p class="mb-0 fw-semibold">
+                            <i class="fas fa-chart-bar text-primary me-2"></i>crowd_data.csv
+                          </p>
+                          <small class="text-muted">Crowd count & social distance data</small>
+                        </div>
+                        <i class="fas fa-download"></i>
+                      </div>
+                    </a>
+                    <a id="link-movement-csv" href="#" class="list-group-item list-group-item-action disabled rounded p-3">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                          <p class="mb-0 fw-semibold">
+                            <i class="fas fa-arrows-alt text-success me-2"></i>movement_data.csv
+                          </p>
+                          <small class="text-muted">Movement tracking & trajectory data</small>
+                        </div>
+                        <i class="fas fa-download"></i>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

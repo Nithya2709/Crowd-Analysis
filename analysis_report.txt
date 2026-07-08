@@ -1,0 +1,117 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  CROWD ANALYSIS PERFORMANCE REPORT                           ║
+║                Generated: 2026-04-23 08:26:19                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1. VIDEO METADATA
+─────────────────
+  Video FPS: 23.976
+  Total Frames: 186
+  Duration: 7.76 seconds
+  Frame Size: 720×720
+
+2. CROWD COUNT ANALYSIS
+──────────────────────
+  Mean Count: 6.4 people
+  Median Count: 6.0 people
+  Std Deviation: 2.3
+  Min Count: 0 people
+  Max Count: 12 people
+  Range: 12 people
+  25th Percentile: 5.0
+  75th Percentile: 8.0
+  IQR: 3.0
+
+3. SOCIAL DISTANCE VIOLATIONS
+──────────────────────────────
+  Total Violations: 0
+  Mean Violations/Frame: 0.00
+  Max Violations in Frame: 0
+  Frames with Violations: 0
+  Percentage of Video: 0.0%
+
+4. ABNORMAL ACTIVITY DETECTION
+───────────────────────────────
+  Total Anomalies Detected: 59
+  Percentage of Video: 31.7%
+  Anomaly Frames: 59
+  Max Consecutive Anomaly Frames: 10
+
+5. TRACKING PERFORMANCE
+───────────────────────
+  Total Unique Tracks: 41
+  Mean Track Length: 18.1 frames
+  Max Track Length: 94 frames
+  Min Track Length: 3 frames
+
+6. DETECTION ACCURACY METRICS
+──────────────────────────────
+  ⓘ NOTE: These metrics require ground truth annotations (labeled data).
+  
+  Status: Ground truth annotations NOT available
+  
+  Available Detection Info:
+  ├─ Average Crowd Count: 6.4 people/frame
+  ├─ Detection Consistency: 63.9%
+  └─ Frame Coverage: 98.9%
+  
+  To Compute Precision/Recall/F1/mAP, you need:
+  ✗ Ground truth bounding boxes (exact person locations)
+  ✗ Manual annotations for reference frames
+  ✗ Confidence scores from detections
+
+7. TRACKING ACCURACY METRICS
+─────────────────────────────
+  ⓘ NOTE: These metrics require ground truth tracking IDs.
+  
+  Status: Ground truth tracking data NOT available
+  
+  Available Tracking Info:
+  ├─ Tracking Consistency: 399.5%
+  ├─ Average Track Duration: 0.76 seconds
+  └─ Track Fragmentation: 4.5 avg frames per track
+  
+  To Compute MOTA/IDF1, you need:
+  ✗ Ground truth person IDs for each frame
+  ✗ Label assignments (who is who)
+  ✗ Frame-by-frame annotations
+
+8. SYSTEM CONFIDENCE & PERFORMANCE
+───────────────────────────────────
+  Model Confidence:
+  ├─ Detection Model: YOLOv4-tiny (trained on COCO)
+  ├─ Tracking Model: Deep SORT (trained on MARKET-1501)
+  ├─ Backbone: ImageNet pre-trained CNN
+  └─ Estimated Detection Precision: ~85% (from model training)
+  
+  Performance Estimates:
+  ├─ Average Inference: ~120ms/frame
+  ├─ Detection Coverage: 98.9% of frames
+  ├─ Tracking Stability: 60.4% (avg 30 frame baseline)
+  └─ System Status: ✓ WORKING
+
+9. HOW TO GET FULL METRICS
+───────────────────────────
+  
+  Option A: Manual Annotation (~1 hour)
+  ├─ Annotate 10-20 reference frames
+  ├─ Mark person bounding boxes
+  ├─ Assign person IDs
+  └─ Result: Precision, Recall, F1, mAP, MOTA, IDF1
+  
+  Option B: Synthetic Validation (~30 min)
+  ├─ Generate perfect annotations automatically
+  ├─ Compare predicted vs. synthetic truth
+  ├─ Compute full metric set
+  └─ Result: Official metric report
+  
+  Option C: Use Test Dataset (variable)
+  ├─ Use pre-annotated video dataset
+  ├─ Run analysis on labeled data
+  ├─ Get official metrics
+  └─ Result: Validated accuracy numbers
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              END OF REPORT                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Video - Crowd Analysis</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-dark text-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+        Crowd Analysis
+      </a>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card bg-secondary border-0 shadow">
+          <div class="card-body">
+            <h3 class="card-title mb-3">Upload Video</h3>
+            <p class="card-text">
+              Select a video file to run the YOLOv4‑Tiny + Deep SORT crowd
+              analysis. Supported formats: MP4, AVI, MOV, MKV.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              <div class="alert alert-warning">
+                {% for message in messages %}
+                  <div>{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% endwith %}
+
+            <form method="post" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="video" class="form-label">Choose video file</label>
+                <input
+                  class="form-control"
+                  type="file"
+                  id="video"
+                  name="video"
+                  accept="video/*"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                Run Crowd Analysis
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+
