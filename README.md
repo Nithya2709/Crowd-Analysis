@@ -39,7 +39,7 @@ A modern, interactive **real-time crowd detection and analysis system** with YOL
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/YOUR-USERNAME/Crowd-Analysis.git
+git clone https://github.com/Nithya2709/Crowd-Analysis.git
 cd Crowd-Analysis
 
 # 2. Create virtual environment
@@ -312,11 +312,11 @@ Open source - use freely, modify as needed.
 
 ## 👤 Author
 
-**Your Name**  
+**Kapuganti Nithya Sree**  
 - Web Dashboard Development
 - UI/UX Design
 - API Integration
-- GitHub: [YOUR-USERNAME](https://github.com/YOUR-USERNAME)
+- GitHub: [Nithya2709](https://github.com/Nithya2709)
 
 ---
 
